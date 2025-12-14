@@ -1,0 +1,57 @@
+@startuml
+
+package "org.example" {
+
+    interface Tarefa {
+        + executar()
+        + cancelar()
+    }
+
+    class Recepcao {
+        - tarefas : List<Tarefa>
+        + executarTarefa(tarefa : Tarefa)
+        + cancelarUltimaTarefa()
+    }
+
+    class Agendamento {
+        - nomePet : String
+        - situacao : String
+        + Agendamento(nomePet : String)
+        + getSituacao() : String
+        + confirmarAgendamento()
+        + cancelarAgendamento()
+    }
+
+    class ConfirmarAgendamentoTarefa {
+        - agendamento : Agendamento
+        + ConfirmarAgendamentoTarefa(agendamento : Agendamento)
+        + executar()
+        + cancelar()
+    }
+
+    class CancelarAgendamentoTarefa {
+        - agendamento : Agendamento
+        + CancelarAgendamentoTarefa(agendamento : Agendamento)
+        + executar()
+        + cancelar()
+    }
+
+    ' Relacionamentos baseados na imagem
+
+    ' Implementação da interface (Triângulo branco com linha tracejada no UML padrão, sólida na imagem se for herança, mas interface é tracejada)
+    ConfirmarAgendamentoTarefa .up.|> Tarefa
+    CancelarAgendamentoTarefa .up.|> Tarefa
+
+    ' Associação do Invoker com a Interface (Seta sólida com multiplicidade 0..*)
+    Recepcao -left-> "0..*" Tarefa : armazena
+
+    ' Dependência do Invoker com a Concrete Command (Linha tracejada na imagem original)
+    Recepcao .down.> ConfirmarAgendamentoTarefa
+
+    ' Associação do Command com o Receiver (Seta sólida com multiplicidade 1)
+    ConfirmarAgendamentoTarefa -down-> "1" Agendamento : manipula
+    CancelarAgendamentoTarefa -down-> "1" Agendamento : manipula
+
+}
+
+@enduml
